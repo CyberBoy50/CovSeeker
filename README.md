@@ -17,6 +17,57 @@ Everything is **fully offline and free**: Python 3.10+ standard library only —
 
 CovSeeker is an independent upgrade inspired by the public concept of **[supercorp-ai/supercov](https://github.com/supercorp-ai/supercov)** (MIT License) — a coverage/mutation/security scorer for coding agents. Supercov's scoring depends on a paid API key; CovSeeker keeps the "score where the tests are weak" idea and rewrites it from scratch as a dependency-free, fully offline Python tool. **No upstream code is copied** — every rule, the coverage engine and the scoring math here are original. Mutation testing is **not** included (see Known limits).
 
+## Quick start (step by step)
+
+You need: Python 3.10 or newer. Nothing else — no `pip install`, no API key.
+
+**Step 1 — Download the tool**
+
+```bash
+git clone https://github.com/CyberBoy50/CovSeeker.git
+cd CovSeeker
+```
+
+**Step 2 — Check it runs**
+
+```bash
+python3 -m covseeker --version
+```
+
+You should see:
+
+```
+CovSeeker 1.0.0
+```
+
+**Step 3 — Run the included example**
+
+```bash
+python3 -m covseeker scan examples/good_project
+```
+
+You should see (first lines):
+
+```
+CovSeeker — code quality report
+Project: .../examples/good_project
+
+Overall score: 97.1 / 100   Grade: A
+  Coverage:      100.0  (line coverage 100.0%)
+  Test quality:   88.3
+  Security:      100.0  (0 finding(s))
+```
+
+Try `examples/weak_project` too — it scores 5.8, grade F, so you can see what a bad report looks like.
+
+**Step 4 — Run it on your own project**
+
+```bash
+python3 -m covseeker scan ./my_project
+```
+
+Full command list: see [Usage](#usage) below. All 13 rules: `python3 -m covseeker rules`.
+
 ## Install
 
 CovSeeker needs only Python 3.10 or newer:
